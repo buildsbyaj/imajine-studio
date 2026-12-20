@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imajine studio · small apps for busy heads</title>
+<meta name="description" content="imajine studio is one person in Chennai making calm, careful apps that do one thing well. Home of Goldfish and Money Manners.">
+<meta name="theme-color" content="#ECE8F7">
+<meta property="og:title" content="imajine studio">
+<meta property="og:description" content="Small apps for busy heads. Home of Goldfish and Money Manners.">
+<meta property="og:url" content="https://imajine.app/">
+<meta property="og:image" content="https://imajine.app/img/mark-512.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/mark-512.png">
+<link rel="preload" href="fonts/BricolageGrotesque_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/BricolageGrotesque_800ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Bricolage;src:url(fonts/BricolageGrotesque_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree_500Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree_600SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --lilac:#ECE8F7; --lilac2:#DFD9F1; --paper:#FBFAFE;
+  --ink:#191722; --ink2:#4E4A5E; --faint:#7D7890;
+  --aj:#FF6B1A; --aj-deep:#D9520A;
+  --sage:#A8C3A0; --sage-ink:#2E3D2A;
+  --mm:#151515; --mm-pink:#FF5FA2; --mm-yellow:#FFD23F;
+  --r:28px;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--lilac);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aj);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+nav .logo img{height:30px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-weight:500;color:var(--ink2)}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:40px;padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,88px)}
+.hero .top{grid-column:1/-1}
+.word{font:800 clamp(76px,19vw,250px)/.82 Bricolage,sans-serif;white-space:nowrap;letter-spacing:-.045em;position:relative;display:inline-block}
+.word .aj{color:var(--aj);display:inline-block;transform:translateY(-.07em) rotate(-5deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.word:hover .aj{transform:translateY(-.13em) rotate(4deg)}
+.studio{font:600 clamp(20px,2.4vw,30px)/1 Figtree,sans-serif;color:var(--ink2);margin:14px 0 0 .3em}
+.note{position:absolute;left:33%;top:-58px;letter-spacing:0;font:500 16px/1.2 Figtree,sans-serif;color:var(--aj-deep);white-space:nowrap;display:flex;align-items:flex-start;gap:6px}
+.note svg{width:46px;height:42px;margin-top:6px}
+.lede{max-width:34ch;margin-top:44px}
+.lede h2{font:700 clamp(30px,3.6vw,46px)/1.08 Bricolage,sans-serif;letter-spacing:-.02em}
+.lede p{color:var(--ink2);margin-top:16px;max-width:46ch}
+
+/* thinking fish */
+.thinker{position:relative;justify-self:end;width:clamp(220px,28vw,340px);margin-top:56px}
+.thinker img{width:100%;display:block}
+.idea{position:absolute;left:-8%;top:-18%;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:14px 22px;font:600 16px/1.3 Figtree,sans-serif;min-width:230px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.idea small{display:block;font-weight:500;font-size:12.5px;color:var(--faint);margin-bottom:2px}
+.idea span{display:block;transition:opacity .35s ease}
+.idea.swap span{opacity:0}
+
+/* shelf */
+section{padding:clamp(56px,8vw,104px) 0}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.head h2{font:800 clamp(38px,5vw,64px)/1 Bricolage,sans-serif;letter-spacing:-.03em}
+.head p{color:var(--ink2);max-width:40ch}
+.shelf{display:grid;grid-template-columns:1fr 1fr .7fr;gap:20px}
+.app{border-radius:var(--r);padding:28px;display:flex;flex-direction:column;min-height:420px;position:relative;overflow:hidden}
+.app .icon{width:84px;height:84px;border-radius:22px;display:block;box-shadow:0 0 0 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.12)}
+.app h3{font:800 38px/1 Bricolage,sans-serif;letter-spacing:-.02em;margin-top:auto;padding-top:48px}
+.app p{margin-top:10px;max-width:32ch}
+.app .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid currentColor}
+.btn.solid{border-color:transparent}
+.status{position:absolute;top:28px;right:28px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.goldfish{background:var(--sage);color:var(--sage-ink)}
+.goldfish .solid{background:var(--sage-ink);color:#F4F1E8}
+.goldfish .status{background:rgba(46,61,42,.12)}
+.mm{background:var(--mm);color:#F5F2EA}
+.mm h3 em{font-style:normal;color:var(--mm-pink)}
+.mm .solid{background:var(--mm-yellow);color:#151515}
+.mm .status{background:rgba(255,255,255,.1)}
+.mm p{color:#CFCBC2}
+.next{border:2.5px dashed #B3ACCB;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink2)}
+.next .q{font:800 120px/1 Bricolage,sans-serif;color:#C9C2E0}
+.next h3{color:var(--ink)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);border-top:2.5px solid var(--ink)}
+.rule{padding:28px 28px 8px 0}
+.rule+.rule{padding-left:28px;border-left:1px solid #C9C2E0}
+.rule h3{font:800 28px/1.1 Bricolage,sans-serif;letter-spacing:-.02em}
+.rule h3::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--aj);margin-bottom:18px}
+.rule p{color:var(--ink2);margin-top:10px}
+
+/* about */
+.about{background:var(--ink);color:#EDEAF6;border-radius:calc(var(--r) + 8px);padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.about img{width:clamp(120px,16vw,200px);border-radius:28%;display:block;transform:rotate(-6deg);box-shadow:0 0 0 3px #3A3650,10px 14px 0 rgba(255,107,26,.9)}
+.about h2{font:800 clamp(34px,4.6vw,60px)/1.02 Bricolage,sans-serif;letter-spacing:-.03em}
+.about h2 .aj{color:var(--aj)}
+.about p{color:#B9B4CB;margin-top:18px;max-width:52ch}
+
+/* footer */
+footer{padding:clamp(64px,10vw,128px) 0 40px}
+.bye{font:800 clamp(64px,13vw,184px)/.88 Bricolage,sans-serif;letter-spacing:-.045em}
+.bye .aj{color:var(--aj);display:inline-block;transform:translateY(-.07em) rotate(-5deg)}
+.hi{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:40px}
+.hi a.mail{font:700 clamp(22px,2.6vw,32px)/1.2 Bricolage,sans-serif;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--aj)}
+.small{color:var(--faint);font-size:14px;display:flex;gap:22px;flex-wrap:wrap}
+.small a{text-decoration:none}
+.small a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .thinker{width:min(78%,300px);margin-top:84px;justify-self:center}
+  .shelf{grid-template-columns:1fr}
+  .app{min-height:340px}
+  .next{min-height:220px}
+  .rules{grid-template-columns:1fr}
+  .rule+.rule{padding-left:0;border-left:0;border-top:1px solid #C9C2E0}
+  .about{grid-template-columns:1fr}
+  nav ul{gap:18px}
+}
+@media (max-width:560px){
+  nav ul li:not(:last-child){display:none}
+  .note{left:26%;top:-44px;font-size:13px}
+  .note svg{width:34px;height:32px}
+  .idea{min-width:200px;font-size:15px;left:-4%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="./" aria-label="imajine studio, home"><img src="img/logo.svg" alt="imajine studio"></a>
+    <ul>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#how">How we work</a></li>
+      <li><a href="#hi">Say hi</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="top">
+      <h1 class="word" aria-label="imajine studio">
+        <span class="note" aria-hidden="true"><svg viewBox="0 0 46 42" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 4c18 2 30 12 34 30"/><path d="M33 30l7 5 3-8"/></svg>the aj is on purpose. that's me.</span>
+        <span aria-hidden="true">im<span class="aj">aj</span>ine</span>
+      </h1>
+      <p class="studio" aria-hidden="true">studio</p>
+    </div>
+    <div>
+      <div class="lede">
+        <h2>Small apps for busy heads.</h2>
+        <p>imajine studio is one person in Chennai making calm, careful apps that each do one thing well. No ads, no noise.</p>
+      </div>
+    </div>
+    <div class="thinker">
+      <p class="idea" aria-live="polite"><small>the fish is thinking about</small><span id="idea">a to-do list that stays calm</span></p>
+      <img src="img/fish.png" width="360" height="340" alt="The imajine goldfish, deep in thought">
+    </div>
+  </header>
+</div>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="head">
+      <h2>On the shelf</h2>
+      <p>Two apps so far. Both free, both work in your browser, both coming to your phone.</p>
+    </div>
+    <div class="shelf">
+      <article class="app goldfish">
+        <span class="status">Android in testing</span>
+        <img class="icon" src="img/goldfish.png" alt="">
+        <h3>Goldfish</h3>
+        <p>Calm reminders and habits. It remembers everything and only ever shows you three things at once.</p>
+        <div class="links">
+          <a class="btn solid" href="https://goldfish.imajine.app/go/">Open Goldfish</a>
+          <a class="btn" href="https://goldfish.imajine.app/">See how it works</a>
+        </div>
+      </article>
+      <article class="app mm">
+        <span class="status">On the web</span>
+        <img class="icon" src="img/moneymanners.png" alt="">
+        <h3>Money <em>Manners</em></h3>
+        <p>Give every dollar a job. Zero-based budgeting that plans your money before you spend it, with no bank logins.</p>
+        <div class="links">
+          <a class="btn solid" href="https://moneymanners.imajine.app/go/">Open Money Manners</a>
+          <a class="btn" href="https://moneymanners.imajine.app/">See how it works</a>
+        </div>
+      </article>
+      <article class="app next">
+        <span class="q" aria-hidden="true">?</span>
+        <div>
+          <h3>Next app</h3>
+          <p>Still a thought in the fish's head. It'll be small, calm and useful, like the others.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head"><h2>House rules</h2><p>Every app from the studio keeps these three promises.</p></div>
+    <div class="rules">
+      <div class="rule"><h3>One job each.</h3><p>Every app does one thing and does it properly. No feature piles, no settings mazes.</p></div>
+      <div class="rule"><h3>Nothing sneaky.</h3><p>No ads, no selling your data. At most, anonymous usage counts you can switch off. Your stuff stays yours, and you can delete it any time.</p></div>
+      <div class="rule"><h3>Calm on purpose.</h3><p>Fewer notifications, softer colours, no streaks to guilt you. Apps should lower your shoulders, not raise them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="who">
+  <div class="wrap">
+    <div class="about">
+      <img src="img/mark-512.png" alt="The imajine aj mark">
+      <div>
+        <h2 id="who">The studio is <span class="aj">AJ</span>.<br>That's it, that's the studio.</h2>
+        <p>I'm Ajay. I design and build every app here myself, from the first sketch to the last pixel, mostly at a kitchen table in Chennai and mostly with tea. Small team, small apps, a lot of care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="hi">
+  <div class="wrap">
+    <p class="bye" aria-label="imajine that!">im<span class="aj">aj</span>ine that!</p>
+    <div class="hi">
+      <a class="mail" href="mailto:buildsbyaj@gmail.com">buildsbyaj@gmail.com</a>
+      <div class="small">
+        <span>© 2026 imajine studio, Chennai</span>
+        <a href="https://goldfish.imajine.app/privacy/">Goldfish privacy</a>
+        <a href="https://moneymanners.imajine.app/privacy/">Money Manners privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ideas=['a to-do list that stays calm','budgets without the guilt','habits with no streaks','fewer, kinder notifications','the next small app','whether fish need tea'];
+  var el=document.getElementById('idea'), box=el.parentNode, i=0;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){
+    box.classList.add('swap');
+    setTimeout(function(){ i=(i+1)%ideas.length; el.textContent=ideas[i]; box.classList.remove('swap'); },350);
+  },3200);
+})();
+</script>
+</body>
+</html>
